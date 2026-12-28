@@ -128,18 +128,7 @@ export default function Mannequin3D({ productId, colour, size, onRotateState }) 
         const sc = THREE.MathUtils.lerp(s.anim.fromScale, 1, eased)
         s.group.scale.set(sc, sc, sc)
         s.group.rotation.z = THREE.MathUtils.lerp(s.anim.fromTilt, 0, eased)
-        s.materials.forEach((m) => {
-          m.opacity = eased
-        })
-        if (t >= 1) {
-          s.anim = null
-          s.materials.forEach((m) => {
-            m.opacity = 1
-            m.transparent = false
-            m.depthWrite = true
-            m.needsUpdate = true
-          })
-        }
+        if (t >= 1) s.anim = null
       }
       controls.update()
       renderer.render(scene, camera)
@@ -208,9 +197,10 @@ export default function Mannequin3D({ productId, colour, size, onRotateState }) 
       if (obj.material) materials.push(obj.material)
     })
     materials.forEach((m) => {
-      m.opacity = 0
-      m.transparent = true
+      m.opacity = 1
+      m.transparent = false
       m.depthWrite = true
+      m.depthTest = true
       m.needsUpdate = true
     })
 
