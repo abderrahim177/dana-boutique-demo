@@ -53,7 +53,7 @@ export default function ProductStage({
               colours={product.colours}
               activeId={product.colours[colourIndex].id}
               onChange={onColourChange}
-              className="absolute left-full top-1/2 ml-1 -translate-y-1/2 md:ml-7"
+              className="absolute right-1 top-1/2 -translate-y-1/2 md:left-full md:right-auto md:ml-7"
             />
           </motion.div>
         </AnimatePresence>

@@ -1,0 +1,5 @@
+[{"wait":3000},{"shot":"/tmp/w0.png"},
+ {"js":"const s=[...document.querySelectorAll('section')].find(x=>x.textContent.includes('See it close')); s.scrollIntoView({block:'start'}); await new Promise(r=>setTimeout(r,700)); return 1"},{"shot":"/tmp/w1.png"},
+ {"js":"window.scrollBy(0,700); await new Promise(r=>setTimeout(r,600)); return 1"},{"shot":"/tmp/w2.png"},
+ {"js":"window.scrollBy(0,700); await new Promise(r=>setTimeout(r,600)); return 1"},{"shot":"/tmp/w3.png"},
+ {"js":"window.scrollTo(0,0); await new Promise(r=>setTimeout(r,400)); document.querySelector('button[aria-label=\"Open bag\"]').click(); await new Promise(r=>setTimeout(r,900)); return JSON.stringify({bodyPos:document.body.style.position,scrollY:window.scrollY})"},{"shot":"/tmp/w4.png"}]

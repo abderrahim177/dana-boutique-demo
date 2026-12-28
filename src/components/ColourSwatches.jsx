@@ -13,6 +13,7 @@ export default function ColourSwatches({ colours, activeId, onChange, className 
             onPointerDown={(event) => event.stopPropagation()}
             aria-label={colour.name}
             aria-pressed={isActive}
+            data-swatch={colour.swatch}
             title={colour.name}
             className="group relative grid place-items-center rounded-full p-0"
           >
@@ -23,6 +24,7 @@ export default function ColourSwatches({ colours, activeId, onChange, className 
                   ? 'h-[46px] w-[46px] ring-2 md:h-[56px] md:w-[56px]'
                   : 'h-[34px] w-[34px] group-hover:scale-110 md:h-[40px] md:w-[40px]',
               )}
+              data-dot={colour.id}
               style={{ backgroundColor: colour.swatch }}
             />
             <span
