@@ -1,0 +1,167 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { motion } from 'framer-motion'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { products } from '../data/products.js'
+import { useCart } from '../store/CartContext.jsx'
+import { money } from '../lib/format.js'
+import Wall from '../components/Wall.jsx'
+import Rail from '../components/Rail.jsx'
+import Plant from '../components/Plant.jsx'
+import Header from '../components/Header.jsx'
+import GhostWord from '../components/GhostWord.jsx'
+import ProductStage from '../components/ProductStage.jsx'
+import SizePicker from '../components/SizePicker.jsx'
+import AddToBag from '../components/AddToBag.jsx'
+import BagBurst from '../components/BagBurst.jsx'
+import Collection from '../components/Collection.jsx'
+import CartDrawer from '../components/CartDrawer.jsx'
+import DemoFooter from '../components/DemoFooter.jsx'
+
+export default function ShopPage() {
+  const [index, setIndex] = useState(0)
+  const [direction, setDirection] = useState(1)
+  const [colourIndex, setColourIndex] = useState(0)
+  const [size, setSize] = useState('M')
+  const [burst, setBurst] = useState(null)
+  const [busy, setBusy] = useState(false)
+
+  const imageRef = useRef(null)
+  const setImageNode = useCallback((node) => {
+    if (node) imageRef.current = node
+  }, [])
+  const timers = useRef([])
+  const { add, count } = useCart()
+
+  const product = products[index]
+  const colour = product.colours[colourIndex]
+
+  useEffect(() => {
+    const pending = timers.current
+    return () => pending.forEach(clearTimeout)
+  }, [])
+
+  const go = useCallback((step) => {
+    setDirection(step)
+    setIndex((current) => (current + step + products.length) % products.length)
+    setColourIndex(0)
+    setSize('M')
+  }, [])
+
+  useEffect(() => {
+    const onKey = (event) => {
+      if (event.key === 'ArrowRight') go(1)
+      if (event.key === 'ArrowLeft') go(-1)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [go])
+
+  const handleDragEnd = (_event, info) => {
+    if (info.offset.x < -70) go(1)
+    else if (info.offset.x > 70) go(-1)
+  }
+
+  const handleAdd = () => {
+    if (busy) return
+    const element = imageRef.current
+    if (!element) return
+
+    const rect = element.getBoundingClientRect()
+    setBusy(true)
+    setBurst({
+      id: Date.now(),
+      src: colour.image,
+      rect: { left: rect.left, top: rect.top, width: rect.width, height: rect.height },
+      dx: window.innerWidth / 2 - (rect.left + rect.width / 2),
+      dy: window.innerHeight * 0.54 - (rect.top + rect.height / 2),
+      count: count + 1,
+    })
+
+    timers.current.push(setTimeout(() => add(product, colour, size), 430))
+    timers.current.push(setTimeout(() => setBurst(null), 1780))
+    timers.current.push(setTimeout(() => setBusy(false), 1900))
+  }
+
+  const selectProduct = (id) => {
+    const next = products.findIndex((item) => item.id === id)
+    if (next >= 0 && next !== index) {
+      setDirection(next > index ? 1 : -1)
+      setIndex(next)
+      setColourIndex(0)
+      setSize('M')
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  return (
+    <main className="relative">
+      <section className="relative min-h-[100svh] overflow-hidden">
+        <Wall />
+        <Rail className="top-[15%] md:top-[17%]" />
+        <Plant className="bottom-0 -left-[24%] z-[7] w-[43%] max-w-none md:-left-[2%] md:w-[17%]" />
+
+        <Header />
+        <GhostWord word={product.word} />
+
+        <ProductStage
+          product={product}
+          colourIndex={colourIndex}
+          onColourChange={setColourIndex}
+          direction={direction}
+          onDragEnd={handleDragEnd}
+          imageRef={setImageNode}
+        />
+
+        <div className="absolute inset-x-0 bottom-0 z-20 px-5 pb-8 md:px-10 md:pb-10">
+          <div className="mx-auto w-full max-w-[520px]">
+            <div className="flex items-end justify-between gap-4">
+              <motion.h1
+                key={product.id}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35 }}
+                className="text-[18px] font-medium leading-tight md:text-[26px]"
+              >
+                {product.name}
+              </motion.h1>
+              <span className="shrink-0 text-[18px] font-semibold tabular-nums md:text-[26px]">
+                {money(product.price)}
+              </span>
+            </div>
+
+            <div className="mt-3 md:mt-4">
+              <SizePicker value={size} onChange={setSize} />
+            </div>
+
+            <AddToBag onClick={handleAdd} busy={busy} className="mt-4 md:mt-5" />
+          </div>
+        </div>
+
+        <div className="pointer-events-none absolute inset-y-0 left-0 right-0 z-20 hidden items-center justify-between px-5 md:flex">
+          <button
+            type="button"
+            onClick={() => go(-1)}
+            aria-label="Previous product"
+            className="pointer-events-auto grid h-11 w-11 place-items-center rounded-full border border-cream-50/20 bg-forest-950/20 text-cream-50/70 backdrop-blur-sm transition hover:border-cream-50/60 hover:text-cream-50"
+          >
+            <ChevronLeft className="h-5 w-5" strokeWidth={1.6} />
+          </button>
+          <button
+            type="button"
+            onClick={() => go(1)}
+            aria-label="Next product"
+            className="pointer-events-auto grid h-11 w-11 place-items-center rounded-full border border-cream-50/20 bg-forest-950/20 text-cream-50/70 backdrop-blur-sm transition hover:border-cream-50/60 hover:text-cream-50"
+          >
+            <ChevronRight className="h-5 w-5" strokeWidth={1.6} />
+          </button>
+        </div>
+      </section>
+
+      <Collection onSelect={selectProduct} />
+      <DemoFooter />
+
+      <CartDrawer />
+      <BagBurst burst={burst} />
+    </main>
+  )
+}
