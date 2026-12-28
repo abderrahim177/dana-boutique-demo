@@ -1,0 +1,10 @@
+[{"w":390,"h":844},{"wait":2600},
+ {"shot":"/tmp/m0.png"},
+ {"js":"window.scrollTo(0,700); await new Promise(r=>setTimeout(r,800)); return 1"},{"shot":"/tmp/m1.png"},
+ {"js":"window.scrollTo(0,1500); await new Promise(r=>setTimeout(r,900)); return 1"},{"shot":"/tmp/m2.png"},
+ {"js":"window.scrollTo(0,2400); await new Promise(r=>setTimeout(r,900)); return 1"},{"shot":"/tmp/m3.png"},
+ {"js":"window.scrollTo(0,3300); await new Promise(r=>setTimeout(r,900)); return 1"},{"shot":"/tmp/m4.png"},
+ {"js":"window.scrollTo(0,4200); await new Promise(r=>setTimeout(r,900)); return 1"},{"shot":"/tmp/m5.png"},
+ {"js":"window.scrollTo(0,5100); await new Promise(r=>setTimeout(r,900)); return 1"},{"shot":"/tmp/m6.png"},
+ {"js":"window.scrollTo(0,6000); await new Promise(r=>setTimeout(r,900)); return 1"},{"shot":"/tmp/m7.png"},
+ {"js":"return JSON.stringify({h:document.body.scrollHeight})"}]

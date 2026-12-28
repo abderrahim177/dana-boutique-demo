@@ -1,0 +1,5 @@
+[{"wait": 2800},
+ {"js": "document.querySelector('button[aria-label=\"Burgundy\"]').click(); await new Promise(r=>setTimeout(r,900)); const st=[...document.querySelectorAll('img[alt*=\" in \"]')]; const vis=st.filter(i=>parseFloat(getComputedStyle(i).opacity)>0.5).map(i=>i.alt); const pr=[...document.querySelectorAll('button[aria-pressed=\"true\"]')].map(b=>b.getAttribute('aria-label')||'size').join('|'); return JSON.stringify({vis,pr})"},
+ {"shot": "/tmp/live-hero.png"},
+ {"js": "window.scrollTo(0, document.body.scrollHeight*0.45); await new Promise(r=>setTimeout(r,1200)); const s=[...document.querySelectorAll('section')].find(x=>x.textContent.includes('Try it on')); s.scrollIntoView({block:'center'}); await new Promise(r=>setTimeout(r,1200)); return 1"},
+ {"shot": "/tmp/live-tryon.png"}]
