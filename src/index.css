@@ -1,5 +1,12 @@
 @import "tailwindcss";
+
 @import "./assets/fonts/fonts.css";
+
+/* This shop is a light-on-dark design of its own; a phone in dark mode must not
+   re-colour it. Declaring light-only stops Chrome Auto Dark and its clones. */
+:root {
+  color-scheme: only light;
+}
 
 @theme {
   --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;

@@ -1,0 +1,3 @@
+[{"wait":3000},
+ {"js":"const hg=()=>{const g=[...document.querySelectorAll('div[class*=\"left-full\"]')]; return g[g.length-1]};\nreturn JSON.stringify([...hg().querySelectorAll('span[data-dot]')].map(s=>{const r=s.getBoundingClientRect(); return {id:s.dataset.dot, hex:s.parentElement.dataset.swatch, x:Math.round(r.left+r.width/2), y:Math.round(r.top+r.height/2)}}))"},
+ {"shot":"/tmp/dk.png"}]
