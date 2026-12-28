@@ -1,10 +1,10 @@
 import { cn } from '../lib/cn.js'
 
-export default function ColourSwatches({ colours, active, onChange, className }) {
+export default function ColourSwatches({ colours, activeId, onChange, className }) {
   return (
     <div className={cn('flex flex-col items-center gap-2.5 md:gap-3.5', className)}>
       {colours.map((colour, index) => {
-        const isActive = index === active
+        const isActive = colour.id === activeId
         return (
           <button
             key={colour.id}

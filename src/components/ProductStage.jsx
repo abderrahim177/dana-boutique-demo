@@ -51,7 +51,7 @@ export default function ProductStage({
 
             <ColourSwatches
               colours={product.colours}
-              active={colourIndex}
+              activeId={product.colours[colourIndex].id}
               onChange={onColourChange}
               className="absolute left-full top-1/2 ml-1 -translate-y-1/2 md:ml-7"
             />

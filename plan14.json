@@ -1,0 +1,7 @@
+[{"w":390,"h":844},{"wait": 3200},
+ {"shot":"/tmp/f0.png"},
+ {"js":"const t=[...document.querySelectorAll('section')].find(x=>x.textContent.includes('Try it on')); const btns=[...t.querySelectorAll('button')].filter(b=>b.textContent.includes('$')); btns[1].click(); await new Promise(r=>setTimeout(r,1600)); return 1"},{"shot":"/tmp/f1.png"},
+ {"js":"const t=[...document.querySelectorAll('section')].find(x=>x.textContent.includes('Try it on')); const btns=[...t.querySelectorAll('button')].filter(b=>b.textContent.includes('$')); btns[2].click(); await new Promise(r=>setTimeout(r,1600)); return 1"},{"shot":"/tmp/f2.png"},
+ {"js":"const t=[...document.querySelectorAll('section')].find(x=>x.textContent.includes('Try it on')); const btns=[...t.querySelectorAll('button')].filter(b=>b.textContent.includes('$')); btns[3].click(); await new Promise(r=>setTimeout(r,1600)); return 1"},{"shot":"/tmp/f3.png"},
+ {"js":"const t=[...document.querySelectorAll('section')].find(x=>x.textContent.includes('Try it on')); const btns=[...t.querySelectorAll('button')].filter(b=>b.textContent.includes('$')); btns[4].click(); await new Promise(r=>setTimeout(r,1600)); return 1"},{"shot":"/tmp/f4.png"},
+ {"js":"const t=[...document.querySelectorAll('section')].find(x=>x.textContent.includes('Try it on')); const btns=[...t.querySelectorAll('button')].filter(b=>b.textContent.includes('$')); btns[5].click(); await new Promise(r=>setTimeout(r,1600)); return 1"},{"shot":"/tmp/f5.png"}]

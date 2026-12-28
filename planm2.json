@@ -1,0 +1,2 @@
+[{"w":390,"h":844},{"wait":2800},
+ {"js":"window.scrollTo(0,1500); await new Promise(r=>setTimeout(r,900)); return 1"},{"shot":"/tmp/mlive2.png"}]

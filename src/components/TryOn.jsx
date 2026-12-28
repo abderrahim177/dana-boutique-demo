@@ -140,7 +140,7 @@ export default function TryOn({
               </div>
               <ColourSwatches
                 colours={product.colours}
-                active={colourIndex}
+                activeId={colour.id}
                 onChange={onColourChange}
                 className="mt-3 flex-row"
               />

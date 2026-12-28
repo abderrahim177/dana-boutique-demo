@@ -17,6 +17,9 @@ import topWine from '../assets/products/top-wine.webp'
 import topMagenta from '../assets/products/top-magenta.webp'
 import topPlum from '../assets/products/top-plum.webp'
 
+// Each swatch hex is sampled from its own product photo: the median colour of
+// the garment's middle band (centre 60% of its width, middle 40% of its height),
+// so the dot and the cloth read as the same colour on screen.
 export const SIZES = ['S', 'M', 'L', 'XL']
 
 export const products = [
@@ -26,9 +29,9 @@ export const products = [
     word: 'DRESS',
     price: 58,
     colours: [
-      { id: 'rose', name: 'Dusty rose', swatch: '#c08a82', image: dressRose },
-      { id: 'wine', name: 'Burgundy', swatch: '#6e1f2b', image: dressWine },
-      { id: 'chocolate', name: 'Chocolate', swatch: '#5a3a2e', image: dressChocolate },
+      { id: 'rose', name: 'Dusty rose', swatch: '#b47a78', image: dressRose },
+      { id: 'wine', name: 'Burgundy', swatch: '#530d16', image: dressWine },
+      { id: 'chocolate', name: 'Chocolate', swatch: '#422b20', image: dressChocolate },
     ],
   },
   {
@@ -37,9 +40,9 @@ export const products = [
     word: 'SKIRT',
     price: 39,
     colours: [
-      { id: 'camel', name: 'Camel', swatch: '#c39a6b', image: skirtCamel },
-      { id: 'fuchsia', name: 'Fuchsia', swatch: '#a81e63', image: skirtFuchsia },
-      { id: 'rust', name: 'Rust', swatch: '#9b4931', image: skirtRust },
+      { id: 'camel', name: 'Camel', swatch: '#a97b58', image: skirtCamel },
+      { id: 'fuchsia', name: 'Fuchsia', swatch: '#a50b4c', image: skirtFuchsia },
+      { id: 'rust', name: 'Rust', swatch: '#7b2516', image: skirtRust },
     ],
   },
   {
@@ -48,9 +51,9 @@ export const products = [
     word: 'SHIRT',
     price: 36,
     colours: [
-      { id: 'cream', name: 'Cream', swatch: '#ede6d6', image: shirtCream },
-      { id: 'sand', name: 'Sand', swatch: '#c2a278', image: shirtSand },
-      { id: 'blush', name: 'Blush', swatch: '#d9a6a0', image: shirtBlush },
+      { id: 'cream', name: 'Cream', swatch: '#ece8e2', image: shirtCream },
+      { id: 'sand', name: 'Sand', swatch: '#cbb293', image: shirtSand },
+      { id: 'blush', name: 'Blush', swatch: '#efd1d1', image: shirtBlush },
     ],
   },
   {
@@ -59,9 +62,9 @@ export const products = [
     word: 'JACKET',
     price: 42,
     colours: [
-      { id: 'taupe', name: 'Taupe', swatch: '#8a6e63', image: jacketTaupe },
-      { id: 'rust', name: 'Rust', swatch: '#a54a2a', image: jacketRust },
-      { id: 'plum', name: 'Plum', swatch: '#5e2e4a', image: jacketPlum },
+      { id: 'taupe', name: 'Taupe', swatch: '#957d77', image: jacketTaupe },
+      { id: 'rust', name: 'Rust', swatch: '#a74220', image: jacketRust },
+      { id: 'plum', name: 'Plum', swatch: '#462339', image: jacketPlum },
     ],
   },
   {
@@ -70,9 +73,9 @@ export const products = [
     word: 'DRESS',
     price: 45,
     colours: [
-      { id: 'blush', name: 'Blush', swatch: '#e3b7ae', image: slipBlush },
-      { id: 'cream', name: 'Cream', swatch: '#efe7d6', image: slipCream },
-      { id: 'chocolate', name: 'Chocolate', swatch: '#4a3226', image: slipChocolate },
+      { id: 'blush', name: 'Blush', swatch: '#e4c1c0', image: slipBlush },
+      { id: 'cream', name: 'Cream', swatch: '#eae1d0', image: slipCream },
+      { id: 'chocolate', name: 'Chocolate', swatch: '#513225', image: slipChocolate },
     ],
   },
   {
@@ -81,9 +84,9 @@ export const products = [
     word: 'TOP',
     price: 26,
     colours: [
-      { id: 'wine', name: 'Wine', swatch: '#7a1f30', image: topWine },
-      { id: 'magenta', name: 'Magenta', swatch: '#a81e63', image: topMagenta },
-      { id: 'plum', name: 'Plum', swatch: '#4a1b33', image: topPlum },
+      { id: 'wine', name: 'Wine', swatch: '#641726', image: topWine },
+      { id: 'magenta', name: 'Magenta', swatch: '#cc1b5f', image: topMagenta },
+      { id: 'plum', name: 'Plum', swatch: '#462237', image: topPlum },
     ],
   },
 ]
