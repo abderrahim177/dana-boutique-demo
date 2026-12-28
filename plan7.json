@@ -1,0 +1,13 @@
+[{"wait": 2200},
+ {"js": "const c=document.querySelector('canvas'); c.scrollIntoView({block:'center'}); return 1"},
+ {"wait": 600},
+ {"js": "const sec=[...document.querySelectorAll('section')].find(s=>s.textContent.includes('Try it on')); const bs=[...sec.querySelectorAll('button')].filter(b=>b.textContent.includes('$')); bs[2].click(); return bs[2].textContent.slice(0,20)"},
+ {"wait": 1500},
+ {"drag": [720, 450, 900, 450]},
+ {"wait": 900},
+ {"shot": "/tmp/r0.png"},
+ {"js": "const sec=[...document.querySelectorAll('section')].find(s=>s.textContent.includes('Try it on')); const bs=[...sec.querySelectorAll('button')].filter(b=>b.textContent.includes('$')); bs[3].click(); return bs[3].textContent.slice(0,20)"},
+ {"wait": 1500},
+ {"drag": [720, 450, 880, 430]},
+ {"wait": 900},
+ {"shot": "/tmp/r1.png"}]

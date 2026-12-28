@@ -35,12 +35,15 @@ export default function Mannequin3D({ productId, colour, size }) {
 
     const envTexture = studioEnvironment(renderer)
     scene.environment = envTexture
-    scene.environmentIntensity = 0.3
+    scene.environmentIntensity = 0.36
 
-    const hemi = new THREE.HemisphereLight('#e4ecdd', '#0b1a11', 0.42)
+    const hemi = new THREE.HemisphereLight('#e4ecdd', '#16301f', 0.72)
     scene.add(hemi)
 
-    const key = new THREE.DirectionalLight('#fff3e0', 1.15)
+    const ambient = new THREE.AmbientLight('#eef4ea', 0.18)
+    scene.add(ambient)
+
+    const key = new THREE.DirectionalLight('#fff3e0', 0.98)
     key.position.set(1.9, 3.1, 2.3)
     key.castShadow = true
     key.shadow.mapSize.set(1024, 1024)
@@ -55,11 +58,11 @@ export default function Mannequin3D({ productId, colour, size }) {
     key.shadow.radius = 3
     scene.add(key)
 
-    const fill = new THREE.DirectionalLight('#d4e2ff', 0.28)
+    const fill = new THREE.DirectionalLight('#d4e2ff', 0.42)
     fill.position.set(-2.6, 1.5, 1.7)
     scene.add(fill)
 
-    const rim = new THREE.DirectionalLight('#ffdcae', 0.75)
+    const rim = new THREE.DirectionalLight('#ffdcae', 0.5)
     rim.position.set(-1.4, 2.2, -2.8)
     scene.add(rim)
 

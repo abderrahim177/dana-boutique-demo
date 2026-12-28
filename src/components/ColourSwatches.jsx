@@ -10,6 +10,7 @@ export default function ColourSwatches({ colours, active, onChange, className })
             key={colour.id}
             type="button"
             onClick={() => onChange(index)}
+            onPointerDown={(event) => event.stopPropagation()}
             aria-label={colour.name}
             aria-pressed={isActive}
             title={colour.name}

@@ -24,9 +24,9 @@ export const FORM = {
 }
 
 const PROFILE = [
-  [0.762, 0.006],
-  [0.79, 0.07],
-  [0.82, 0.11],
+  [0.782, 0.006],
+  [0.8, 0.05],
+  [0.83, 0.1],
   [0.86, 0.14],
   [0.9, 0.16],
   [0.95, 0.169],
@@ -102,7 +102,7 @@ function surface({ y0, y1, rows = 110, segments = 120, radius, thetaStart = 0, t
   return geometry
 }
 
-export function tubeAlong(curve, radiusFn, { tubular = 48, radial = 24, t0 = 0, t1 = 1 } = {}) {
+export function tubeAlong(curve, radiusFn, { tubular = 48, radial = 24, t0 = 0, t1 = 1, caps = false } = {}) {
   const frames = curve.computeFrenetFrames(tubular, false)
   const positions = []
   const uvs = []
@@ -131,6 +131,21 @@ export function tubeAlong(curve, radiusFn, { tubular = 48, radial = 24, t0 = 0, 
       const a = i * (radial + 1) + j
       const b = a + radial + 1
       indices.push(a, b, a + 1, b, b + 1, a + 1)
+    }
+  }
+  if (caps) {
+    const first = curve.getPointAt(t0)
+    const last = curve.getPointAt(t1)
+    const c0 = positions.length / 3
+    positions.push(first.x, first.y, first.z)
+    uvs.push(0.5, 0.5)
+    const c1 = positions.length / 3
+    positions.push(last.x, last.y, last.z)
+    uvs.push(0.5, 0.5)
+    for (let j = 0; j < radial; j += 1) {
+      indices.push(c0, j + 1, j)
+      const base = tubular * (radial + 1)
+      indices.push(c1, base + j, base + j + 1)
     }
   }
   const geometry = new THREE.BufferGeometry()
@@ -168,8 +183,8 @@ const ARM_POINTS = (s) => [
 ]
 
 const armRadiusAt = ramp([
-  [0, 0.06],
-  [0.18, 0.052],
+  [0, 0.048],
+  [0.18, 0.048],
   [0.42, 0.042],
   [0.55, 0.038],
   [0.8, 0.034],
@@ -249,8 +264,8 @@ export function buildMannequin() {
     arm.receiveShadow = true
     group.add(arm)
 
-    const deltoid = new THREE.Mesh(new THREE.SphereGeometry(0.05, 28, 20), linen)
-    deltoid.position.set(0.126 * side, 1.398, 0.004)
+    const deltoid = new THREE.Mesh(new THREE.SphereGeometry(0.042, 28, 20), linen)
+    deltoid.position.set(0.12 * side, 1.393, 0.004)
     deltoid.castShadow = true
     group.add(deltoid)
 
@@ -272,8 +287,8 @@ export function buildMannequin() {
     leg.receiveShadow = true
     group.add(leg)
 
-    const hipJoint = new THREE.Mesh(new THREE.SphereGeometry(0.096, 26, 18), linen)
-    hipJoint.position.set(0.07 * side, 0.925, 0)
+    const hipJoint = new THREE.Mesh(new THREE.SphereGeometry(0.082, 26, 18), linen)
+    hipJoint.position.set(0.07 * side, 0.94, 0)
     hipJoint.castShadow = true
     group.add(hipJoint)
 

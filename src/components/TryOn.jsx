@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react'
+import { useMemo, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { Rotate3d } from 'lucide-react'
 import { products } from '../data/products.js'
@@ -9,10 +9,15 @@ import ColourSwatches from './ColourSwatches.jsx'
 import SizePicker from './SizePicker.jsx'
 import Mannequin3D from './Mannequin3D.jsx'
 
-export default function TryOn({ onAdd }) {
-  const [activeId, setActiveId] = useState(products[0].id)
-  const [colourIndex, setColourIndex] = useState(0)
-  const [size, setSize] = useState('M')
+export default function TryOn({
+  onAdd,
+  activeId,
+  colourIndex,
+  size,
+  onSelectProduct,
+  onColourChange,
+  onSizeChange,
+}) {
   const addRef = useRef(null)
 
   const product = useMemo(
@@ -23,8 +28,7 @@ export default function TryOn({ onAdd }) {
 
   const wear = (item) => {
     if (item.id === activeId) return
-    setActiveId(item.id)
-    setColourIndex(0)
+    onSelectProduct(item.id)
   }
 
   return (
@@ -137,13 +141,13 @@ export default function TryOn({ onAdd }) {
               <ColourSwatches
                 colours={product.colours}
                 active={colourIndex}
-                onChange={setColourIndex}
+                onChange={onColourChange}
                 className="mt-3 flex-row"
               />
 
               <div className="mt-4 flex items-center justify-between gap-3">
                 <span className="text-[10px] uppercase tracking-[0.3em] text-cream-50/50">Size</span>
-                <SizePicker value={size} onChange={setSize} />
+                <SizePicker value={size} onChange={onSizeChange} />
               </div>
 
               <button

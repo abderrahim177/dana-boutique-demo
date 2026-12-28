@@ -1,0 +1,6 @@
+[{"wait": 2600},
+ {"js": "const q=()=>{const st=[...document.querySelectorAll('img[alt*=\" in \"]')]; const vis=st.filter(i=>parseFloat(getComputedStyle(i).opacity)>0.5).map(i=>i.alt+' -> '+i.currentSrc.split('/').pop()); const pr=[...document.querySelectorAll('button[aria-pressed=\"true\"]')].map(b=>b.getAttribute('aria-label')); return JSON.stringify({vis,pressed:pr});}; return q()"},
+ {"js": "document.querySelector('button[aria-label=\"Burgundy\"]').click(); await new Promise(r=>setTimeout(r,900)); const st=[...document.querySelectorAll('img[alt*=\" in \"]')]; const vis=st.filter(i=>parseFloat(getComputedStyle(i).opacity)>0.5).map(i=>i.alt+' -> '+i.currentSrc.split('/').pop()); const pr=[...document.querySelectorAll('button[aria-pressed=\"true\"]')].map(b=>b.getAttribute('aria-label')); return JSON.stringify({vis,pressed:pr})"},
+ {"shot": "/tmp/live-wine.png"},
+ {"js": "document.querySelector('button[aria-label=\"Chocolate\"]').click(); await new Promise(r=>setTimeout(r,900)); const st=[...document.querySelectorAll('img[alt*=\" in \"]')]; const vis=st.filter(i=>parseFloat(getComputedStyle(i).opacity)>0.5).map(i=>i.alt+' -> '+i.currentSrc.split('/').pop()); const pr=[...document.querySelectorAll('button[aria-pressed=\"true\"]')].map(b=>b.getAttribute('aria-label')); return JSON.stringify({vis,pressed:pr})"},
+ {"shot": "/tmp/live-choc.png"}]

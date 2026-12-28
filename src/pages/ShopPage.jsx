@@ -83,7 +83,7 @@ export default function ShopPage() {
 
   const handleAdd = () => flyToBag(product, colour, size, imageRef.current)
 
-  const selectProduct = (id) => {
+  const selectProduct = (id, scroll = true) => {
     const next = products.findIndex((item) => item.id === id)
     if (next >= 0 && next !== index) {
       setDirection(next > index ? 1 : -1)
@@ -91,7 +91,7 @@ export default function ShopPage() {
       setColourIndex(0)
       setSize('M')
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' })
+    if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
   return (
@@ -161,7 +161,15 @@ export default function ShopPage() {
         </div>
       </section>
 
-      <TryOn onAdd={flyToBag} />
+      <TryOn
+        onAdd={flyToBag}
+        activeId={product.id}
+        colourIndex={colourIndex}
+        size={size}
+        onSelectProduct={(id) => selectProduct(id, false)}
+        onColourChange={setColourIndex}
+        onSizeChange={setSize}
+      />
       <Collection onSelect={selectProduct} />
       <DemoFooter />
 
