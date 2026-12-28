@@ -23,6 +23,10 @@ export default function Mannequin3D({ productId, colour, size, onRotateState }) 
     renderer.toneMapping = THREE.ACESFilmicToneMapping
     renderer.toneMappingExposure = 0.92
     renderer.outputColorSpace = THREE.SRGBColorSpace
+    renderer.domElement.style.width = '100%'
+    renderer.domElement.style.height = '100%'
+    renderer.domElement.style.display = 'block'
+    renderer.domElement.style.touchAction = 'none'
     host.appendChild(renderer.domElement)
 
     const scene = new THREE.Scene()
@@ -102,7 +106,7 @@ export default function Mannequin3D({ productId, colour, size, onRotateState }) 
     const resize = () => {
       const { clientWidth, clientHeight } = host
       if (!clientWidth || !clientHeight) return
-      renderer.setSize(clientWidth, clientHeight, false)
+      renderer.setSize(clientWidth, clientHeight, true)
       camera.aspect = clientWidth / clientHeight
       camera.updateProjectionMatrix()
     }

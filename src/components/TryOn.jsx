@@ -47,9 +47,9 @@ export default function TryOn({ onAdd }) {
           </p>
         </div>
 
-        <div className="mt-8 grid gap-6 md:mt-12 md:grid-cols-[minmax(0,1fr)_320px] md:gap-10">
+        <div className="mt-8 grid grid-cols-1 gap-6 md:mt-12 md:grid-cols-[minmax(0,1fr)_320px] md:gap-10">
           {/* the mannequin */}
-          <div className="relative overflow-hidden rounded-[26px] border border-cream-50/12 bg-[radial-gradient(120%_90%_at_50%_0%,rgba(53,99,63,0.55)_0%,rgba(13,32,21,0.9)_62%,rgba(7,19,11,0.96)_100%)] shadow-[inset_0_1px_0_rgba(247,245,232,0.08)]">
+          <div className="relative min-w-0 overflow-hidden rounded-[26px] border border-cream-50/12 bg-[radial-gradient(120%_90%_at_50%_0%,rgba(53,99,63,0.55)_0%,rgba(13,32,21,0.9)_62%,rgba(7,19,11,0.96)_100%)] shadow-[inset_0_1px_0_rgba(247,245,232,0.08)]">
             <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,rgba(226,204,144,0.5),transparent)]" />
             <div className="h-[62svh] min-h-[380px] w-full md:h-[76vh]">
               <Mannequin3D productId={product.id} colour={colour} size={size} />
@@ -73,7 +73,7 @@ export default function TryOn({ onAdd }) {
           </div>
 
           {/* garments at the side */}
-          <div className="flex flex-col gap-4">
+          <div className="flex min-w-0 flex-col gap-4">
             <div className="flex items-center justify-between">
               <span className="text-[10px] uppercase tracking-[0.34em] text-cream-50/55 md:text-[11px]">
                 The rail
