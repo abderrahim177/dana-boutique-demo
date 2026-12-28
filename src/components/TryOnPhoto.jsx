@@ -9,9 +9,11 @@ import ColourSwatches from './ColourSwatches.jsx'
 import SizePicker from './SizePicker.jsx'
 import FabricZoom from './FabricZoom.jsx'
 
-// The fitting room without a mannequin: the largest honest view of the real
-// garment. Every pixel is the product photograph; the colour switch picks which
-// photograph, and the fabric tile magnifies the same one.
+// The fitting room: the piece on a headless full-body boutique mannequin, one
+// image per colourway, each generated from that colourway's own product
+// photograph. The images are cut out, so the page's green wall is the backdrop
+// for every one of them and the colour switch never shifts the background. The
+// fabric tile still magnifies the real garment photograph.
 export default function TryOnPhoto({
   onAdd,
   activeId,
@@ -45,8 +47,9 @@ export default function TryOnPhoto({
             </h2>
           </div>
           <p className="max-w-[330px] text-[12px] leading-relaxed text-cream-50/60 md:text-[13px]">
-            Every piece is the photograph of the real garment. Pick a colour, then move over the
-            fabric tile to look at the cloth up close.
+            Each piece is shown on the mannequin in its own colourway, matched to the photograph of
+            the real garment. Pick a colour, then move over the fabric tile to look at the cloth up
+            close.
           </p>
         </div>
 
@@ -57,8 +60,8 @@ export default function TryOnPhoto({
               {product.colours.map((item, index) => (
                 <motion.img
                   key={item.id}
-                  src={item.image}
-                  alt={`${product.name} in ${item.name}`}
+                  src={item.mannequin || item.image}
+                  alt={`${product.name} in ${item.name}, shown on the mannequin`}
                   draggable={false}
                   initial={false}
                   animate={{ opacity: index === colourIndex ? 1 : 0 }}
@@ -70,7 +73,7 @@ export default function TryOnPhoto({
 
             <div className="pointer-events-none absolute bottom-4 left-4 flex items-center gap-2 rounded-full border border-cream-50/15 bg-forest-950/45 px-3 py-1.5 text-[10px] uppercase tracking-[0.22em] text-cream-50/70 backdrop-blur-sm md:bottom-5 md:left-5">
               <ZoomIn className="h-3.5 w-3.5" strokeWidth={1.6} />
-              Real product photo
+              Mannequin preview
             </div>
 
             <motion.div
