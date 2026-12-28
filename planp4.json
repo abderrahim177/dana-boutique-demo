@@ -1,0 +1,3 @@
+[{"w":1440,"h":900},{"wait":2800},
+ {"js":"const s=[...document.querySelectorAll('section')].find(x=>x.textContent.includes('See it close')); s.scrollIntoView({block:'center'}); await new Promise(r=>setTimeout(r,700)); const tile=document.querySelector('[role=\"img\"][aria-label*=\"fabric\"]'); const frame=tile.parentElement; const before=tile.style.backgroundPosition; const r=frame.getBoundingClientRect(); frame.dispatchEvent(new PointerEvent('pointermove',{clientX:r.left+r.width*0.25,clientY:r.top+r.height*0.3,bubbles:true})); await new Promise(x=>setTimeout(x,250)); const after=tile.style.backgroundPosition; return JSON.stringify({before,after,bg:getComputedStyle(tile).backgroundSize})"},
+ {"shot":"/tmp/pd-zoom2.png"}]

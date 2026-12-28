@@ -14,7 +14,7 @@ import SizePicker from '../components/SizePicker.jsx'
 import AddToBag from '../components/AddToBag.jsx'
 import BagBurst from '../components/BagBurst.jsx'
 import Collection from '../components/Collection.jsx'
-import TryOn from '../components/TryOn.jsx'
+import TryOnPhoto from '../components/TryOnPhoto.jsx'
 import CartDrawer from '../components/CartDrawer.jsx'
 import DemoFooter from '../components/DemoFooter.jsx'
 
@@ -161,7 +161,7 @@ export default function ShopPage() {
         </div>
       </section>
 
-      <TryOn
+      <TryOnPhoto
         onAdd={flyToBag}
         activeId={product.id}
         colourIndex={colourIndex}

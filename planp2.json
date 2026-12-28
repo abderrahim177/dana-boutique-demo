@@ -1,0 +1,6 @@
+[{"w":1440,"h":900},{"wait":2800},
+ {"js":"const s=[...document.querySelectorAll('section')].find(x=>x.textContent.includes('See it close')); s.scrollIntoView({block:'center'}); await new Promise(r=>setTimeout(r,800)); return 1"},
+ {"js":"document.querySelector('button[aria-label=\"Burgundy\"]').click(); await new Promise(r=>setTimeout(r,900)); return 1"},
+ {"shot":"/tmp/pd-wine.png"},
+ {"js":"const t=document.querySelector('div[class*=\"w-\\\\[86px\\\\]\"]'); const r=t.getBoundingClientRect(); const ev=new PointerEvent('pointermove',{clientX:r.left+r.width*0.4,clientY:r.top+r.height*0.35,bubbles:true}); t.querySelector('div').dispatchEvent(ev); await new Promise(r2=>setTimeout(r2,300)); return t.querySelector('div div').style.backgroundPosition"},
+ {"shot":"/tmp/pd-zoom.png"}]

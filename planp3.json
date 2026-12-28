@@ -1,0 +1,5 @@
+[{"w":390,"h":844},{"wait":2800},
+ {"js":"const s=[...document.querySelectorAll('section')].find(x=>x.textContent.includes('See it close')); s.scrollIntoView({block:'start'}); await new Promise(r=>setTimeout(r,800)); return 1"},
+ {"shot":"/tmp/pm0.png"},
+ {"js":"window.scrollBy(0,520); await new Promise(r=>setTimeout(r,700)); return 1"},
+ {"shot":"/tmp/pm1.png"}]
