@@ -1,0 +1,9 @@
+[
+  {"wait": 2000},
+  {"js": "window.scrollTo(0,700); await new Promise(r=>setTimeout(r,300)); return window.scrollY"},
+  {"js": "document.querySelector('button[aria-label=\"Open bag\"]').click(); await new Promise(r=>setTimeout(r,700)); return JSON.stringify({bodyPos:document.body.style.position, top:document.body.style.top, scrollY:window.scrollY, htmlOverflow:document.documentElement.style.overflow})"},
+  {"shot": "/tmp/cart1.png"},
+  {"js": "window.scrollBy(0,500); document.dispatchEvent(new WheelEvent('wheel',{deltaY:400})); await new Promise(r=>setTimeout(r,400)); return JSON.stringify({scrollY:window.scrollY, top:document.body.style.top, drawerTop:document.querySelector('aside').getBoundingClientRect().top})"},
+  {"shot": "/tmp/cart2.png"},
+  {"js": "document.querySelector('button[aria-label=\"Close bag\"]').click(); await new Promise(r=>setTimeout(r,800)); return JSON.stringify({bodyPos:document.body.style.position, scrollY:window.scrollY})"}
+]

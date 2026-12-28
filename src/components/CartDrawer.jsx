@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { X } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useCart } from '../store/CartContext.jsx'
 import { money } from '../lib/format.js'
 import CartLine from './CartLine.jsx'
@@ -8,6 +8,39 @@ import CartLine from './CartLine.jsx'
 export default function CartDrawer() {
   const { items, count, subtotal, isOpen, close, inc, dec, remove } = useCart()
   const [note, setNote] = useState(false)
+
+  // while the bag is open the page behind it must not move at all
+  useEffect(() => {
+    if (!isOpen) return undefined
+    const { body, documentElement } = document
+    const scrollY = window.scrollY
+    const previous = {
+      position: body.style.position,
+      top: body.style.top,
+      left: body.style.left,
+      right: body.style.right,
+      width: body.style.width,
+      overflow: body.style.overflow,
+      htmlOverflow: documentElement.style.overflow,
+    }
+    body.style.position = 'fixed'
+    body.style.top = `-${scrollY}px`
+    body.style.left = '0'
+    body.style.right = '0'
+    body.style.width = '100%'
+    body.style.overflow = 'hidden'
+    documentElement.style.overflow = 'hidden'
+    return () => {
+      body.style.position = previous.position
+      body.style.top = previous.top
+      body.style.left = previous.left
+      body.style.right = previous.right
+      body.style.width = previous.width
+      body.style.overflow = previous.overflow
+      documentElement.style.overflow = previous.htmlOverflow
+      window.scrollTo({ top: scrollY, left: 0, behavior: 'instant' })
+    }
+  }, [isOpen])
 
   return (
     <AnimatePresence>
@@ -20,7 +53,7 @@ export default function CartDrawer() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-[70] bg-forest-950/60 backdrop-blur-[2px]"
+            className="fixed inset-0 z-[70] bg-forest-950"
           />
 
           <motion.aside
@@ -29,7 +62,7 @@ export default function CartDrawer() {
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ type: 'spring', stiffness: 260, damping: 32 }}
-            className="fixed inset-y-0 right-0 z-[80] flex h-[100dvh] w-full max-w-[430px] flex-col bg-cream-50 text-forest-900 shadow-[-20px_0_60px_rgba(0,0,0,0.35)]"
+            className="fixed inset-y-0 right-0 z-[80] flex h-[100dvh] w-full max-w-[430px] flex-col overflow-hidden overscroll-contain bg-cream-50 text-forest-900 shadow-[-20px_0_60px_rgba(0,0,0,0.35)]"
           >
             <div className="flex items-center justify-between border-b border-forest-900/10 px-5 py-5">
               <div>
@@ -48,7 +81,7 @@ export default function CartDrawer() {
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto px-5">
+            <div className="flex-1 touch-pan-y overflow-y-auto overscroll-contain px-5">
               {items.length === 0 ? (
                 <div className="flex h-full flex-col items-center justify-center gap-4 pb-16 text-center">
                   <p className="text-[14px] text-forest-900/60">Your bag is empty.</p>

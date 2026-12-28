@@ -1,0 +1,8 @@
+[
+  {"wait": 2200},
+  {"js": "window.__DBG=1; const c=document.querySelector('canvas'); c.scrollIntoView({block:'center'}); return 1"},
+  {"wait": 700},
+  {"js": "const sec=[...document.querySelectorAll('section')].find(s=>s.textContent.includes('Try it on')); const b=[...sec.querySelectorAll('button[aria-label]')][0]; b.click(); return 'reclick'"},
+  {"wait": 1500},
+  {"shot": "/tmp/d1.png"}
+]

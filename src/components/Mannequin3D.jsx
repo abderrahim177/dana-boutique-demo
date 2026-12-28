@@ -4,9 +4,9 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { buildMannequin, studioEnvironment } from '../lib/mannequin.js'
 import { buildGarment } from '../lib/garments.js'
 
-const SIZE_SCALE = { S: 0.965, M: 1, L: 1.028, XL: 1.052 }
+const SIZE_SCALE = { S: 0.968, M: 1, L: 1.026, XL: 1.05 }
 
-export default function Mannequin3D({ productId, colour, size, onRotateState }) {
+export default function Mannequin3D({ productId, colour, size }) {
   const hostRef = useRef(null)
   const stateRef = useRef(null)
 
@@ -20,8 +20,8 @@ export default function Mannequin3D({ productId, colour, size, onRotateState }) 
     renderer.setClearAlpha(0)
     renderer.shadowMap.enabled = true
     renderer.shadowMap.type = THREE.PCFSoftShadowMap
-    renderer.toneMapping = THREE.ACESFilmicToneMapping
-    renderer.toneMappingExposure = 0.92
+    // no filmic curve: a swatch has to come back as the same colour on screen
+    renderer.toneMapping = THREE.NoToneMapping
     renderer.outputColorSpace = THREE.SRGBColorSpace
     renderer.domElement.style.width = '100%'
     renderer.domElement.style.height = '100%'
@@ -31,41 +31,41 @@ export default function Mannequin3D({ productId, colour, size, onRotateState }) 
 
     const scene = new THREE.Scene()
     const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100)
-    camera.position.set(0, 1.05, 4.15)
+    camera.position.set(0, 1.02, 3.72)
 
     const envTexture = studioEnvironment(renderer)
     scene.environment = envTexture
-    scene.environmentIntensity = 0.55
+    scene.environmentIntensity = 0.3
 
-    const hemi = new THREE.HemisphereLight('#dfe8d8', '#0b1a11', 0.38)
+    const hemi = new THREE.HemisphereLight('#e4ecdd', '#0b1a11', 0.42)
     scene.add(hemi)
 
-    const key = new THREE.DirectionalLight('#fff1d8', 1.6)
-    key.position.set(2.2, 3.6, 2.4)
+    const key = new THREE.DirectionalLight('#fff3e0', 1.15)
+    key.position.set(1.9, 3.1, 2.3)
     key.castShadow = true
     key.shadow.mapSize.set(1024, 1024)
     key.shadow.camera.near = 0.5
     key.shadow.camera.far = 12
-    key.shadow.camera.left = -2
-    key.shadow.camera.right = 2
-    key.shadow.camera.top = 3
-    key.shadow.camera.bottom = -1
+    key.shadow.camera.left = -1.3
+    key.shadow.camera.right = 1.3
+    key.shadow.camera.top = 2.4
+    key.shadow.camera.bottom = -0.4
     key.shadow.bias = -0.0004
-    key.shadow.normalBias = 0.03
+    key.shadow.normalBias = 0.02
     key.shadow.radius = 3
     scene.add(key)
 
-    const fill = new THREE.DirectionalLight('#cfe0ff', 0.55)
-    fill.position.set(-3, 1.7, 1.8)
+    const fill = new THREE.DirectionalLight('#d4e2ff', 0.28)
+    fill.position.set(-2.6, 1.5, 1.7)
     scene.add(fill)
 
-    const rim = new THREE.DirectionalLight('#ffd9a0', 2.3)
-    rim.position.set(-1.6, 2.4, -3.2)
+    const rim = new THREE.DirectionalLight('#ffdcae', 0.75)
+    rim.position.set(-1.4, 2.2, -2.8)
     scene.add(rim)
 
     const ground = new THREE.Mesh(
       new THREE.CircleGeometry(2.6, 64),
-      new THREE.ShadowMaterial({ color: '#04120a', opacity: 0.42 }),
+      new THREE.ShadowMaterial({ color: '#04120a', opacity: 0.45 }),
     )
     ground.rotation.x = -Math.PI / 2
     ground.position.y = 0.001
@@ -79,17 +79,17 @@ export default function Mannequin3D({ productId, colour, size, onRotateState }) 
     scene.add(wear)
 
     const controls = new OrbitControls(camera, renderer.domElement)
-    controls.target.set(0, 0.92, 0)
+    controls.target.set(0, 0.85, 0)
     controls.enableDamping = true
     controls.dampingFactor = 0.075
     controls.enablePan = false
-    controls.minDistance = 2.4
+    controls.minDistance = 2.5
     controls.maxDistance = 6
-    controls.minPolarAngle = 0.32
-    controls.maxPolarAngle = 1.62
+    controls.minPolarAngle = 0.45
+    controls.maxPolarAngle = 1.58
     controls.rotateSpeed = 0.85
     controls.autoRotate = true
-    controls.autoRotateSpeed = 0.9
+    controls.autoRotateSpeed = 0.8
     controls.update()
 
     let resumeTimer = 0
@@ -158,7 +158,7 @@ export default function Mannequin3D({ productId, colour, size, onRotateState }) 
     document.addEventListener('visibilitychange', onVisibility)
     render()
 
-    stateRef.current = { scene, wear, anim: null, group: null, materials: [] }
+    stateRef.current = { scene, wear, anim: null, group: null, materials: [], token: 0 }
 
     return () => {
       cancelAnimationFrame(frame)
@@ -185,40 +185,54 @@ export default function Mannequin3D({ productId, colour, size, onRotateState }) 
   // swap the garment when the selection changes
   useEffect(() => {
     const state = stateRef.current
-    if (!state || !productId || !colour) return
-    const { wear } = state
+    if (!state || !productId || !colour) return undefined
 
-    const next = buildGarment(productId, colour.swatch)
-    const scale = SIZE_SCALE[size] || 1
-    next.scale.setScalar(scale)
+    state.token += 1
+    const token = state.token
+    let cancelled = false
 
-    const materials = []
-    next.traverse((obj) => {
-      if (obj.material) materials.push(obj.material)
-    })
-    materials.forEach((m) => {
-      m.opacity = 1
-      m.transparent = false
-      m.depthWrite = true
-      m.depthTest = true
-      m.needsUpdate = true
-    })
+    buildGarment(productId, colour).then((next) => {
+      if (cancelled || !stateRef.current || stateRef.current.token !== token) {
+        next.traverse((obj) => {
+          if (obj.geometry) obj.geometry.dispose()
+          if (obj.material) obj.material.dispose()
+        })
+        return
+      }
+      const { wear } = state
+      const scale = SIZE_SCALE[size] || 1
+      next.scale.setScalar(scale)
 
-    if (state.group) {
-      wear.remove(state.group)
-      state.group.traverse((obj) => {
-        if (obj.geometry) obj.geometry.dispose()
-        if (obj.material) obj.material.dispose()
+      const materials = []
+      next.traverse((obj) => {
+        if (obj.material) materials.push(obj.material)
       })
+      materials.forEach((m) => {
+        m.opacity = 1
+        m.transparent = false
+        m.depthWrite = true
+        m.depthTest = true
+        m.needsUpdate = true
+      })
+
+      if (state.group) {
+        wear.remove(state.group)
+        state.group.traverse((obj) => {
+          if (obj.geometry) obj.geometry.dispose()
+          if (obj.material) obj.material.dispose()
+        })
+      }
+
+      wear.add(next)
+      state.group = next
+      state.materials = materials
+      state.anim = { t: 0, duration: 0.62, fromY: 0.16, fromScale: scale * 0.94, fromTilt: 0.05 }
+    })
+
+    return () => {
+      cancelled = true
     }
-
-    wear.add(next)
-    state.group = next
-    state.materials = materials
-    state.anim = { t: 0, duration: 0.62, fromY: 0.16, fromScale: scale * 0.94, fromTilt: 0.05 }
-
-    if (onRotateState) onRotateState(true)
-  }, [productId, colour, size, onRotateState])
+  }, [productId, colour, size])
 
   return <div ref={hostRef} className="h-full w-full touch-none" aria-label="3D mannequin" />
 }

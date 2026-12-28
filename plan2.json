@@ -1,0 +1,12 @@
+[
+  {"wait": 2200},
+  {"js": "const c=document.querySelector('canvas'); c.scrollIntoView({block:'center'}); return 1"},
+  {"wait": 700},
+  {"shot": "/tmp/a1.png"},
+  {"drag": [540, 400, 800, 400]},
+  {"wait": 500},
+  {"shot": "/tmp/a2.png"},
+  {"drag": [800, 400, 540, 400]},
+  {"wait": 500},
+  {"shot": "/tmp/a3.png"}
+]

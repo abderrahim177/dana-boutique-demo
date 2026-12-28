@@ -1,0 +1,9 @@
+[
+  {"wait": 2500},
+  {"js": "const sec=[...document.querySelectorAll('section')].find(s=>s.textContent.includes('Try it on')); const c=sec.querySelector('canvas'); c.scrollIntoView({block:'center'}); return [...sec.querySelectorAll('button[aria-label]')].map(b=>b.getAttribute('aria-label'))"},
+  {"wait": 1200},
+  {"shot": "/tmp/local-before.png"},
+  {"js": "const sec=[...document.querySelectorAll('section')].find(s=>s.textContent.includes('Try it on')); const b=[...sec.querySelectorAll('button[aria-label]')][1]; b.click(); return b.getAttribute('aria-label')"},
+  {"wait": 2000},
+  {"shot": "/tmp/local-after.png"}
+]
