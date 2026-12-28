@@ -14,6 +14,7 @@ import SizePicker from '../components/SizePicker.jsx'
 import AddToBag from '../components/AddToBag.jsx'
 import BagBurst from '../components/BagBurst.jsx'
 import Collection from '../components/Collection.jsx'
+import TryOn from '../components/TryOn.jsx'
 import CartDrawer from '../components/CartDrawer.jsx'
 import DemoFooter from '../components/DemoFooter.jsx'
 
@@ -61,26 +62,26 @@ export default function ShopPage() {
     else if (info.offset.x > 70) go(-1)
   }
 
-  const handleAdd = () => {
-    if (busy) return
-    const element = imageRef.current
-    if (!element) return
+  const flyToBag = useCallback(
+    (item, itemColour, itemSize, element) => {
+      if (!element || busy) return
+      const rect = element.getBoundingClientRect()
+      setBusy(true)
+      setBurst({
+        id: Date.now(),
+        src: itemColour.image,
+        rect: { left: rect.left, top: rect.top, width: rect.width, height: rect.height },
+        count: count + 1,
+      })
 
-    const rect = element.getBoundingClientRect()
-    setBusy(true)
-    setBurst({
-      id: Date.now(),
-      src: colour.image,
-      rect: { left: rect.left, top: rect.top, width: rect.width, height: rect.height },
-      dx: window.innerWidth / 2 - (rect.left + rect.width / 2),
-      dy: window.innerHeight * 0.54 - (rect.top + rect.height / 2),
-      count: count + 1,
-    })
+      timers.current.push(setTimeout(() => add(item, itemColour, itemSize), 1000))
+      timers.current.push(setTimeout(() => setBurst(null), 1900))
+      timers.current.push(setTimeout(() => setBusy(false), 2050))
+    },
+    [add, busy, count],
+  )
 
-    timers.current.push(setTimeout(() => add(product, colour, size), 430))
-    timers.current.push(setTimeout(() => setBurst(null), 1780))
-    timers.current.push(setTimeout(() => setBusy(false), 1900))
-  }
+  const handleAdd = () => flyToBag(product, colour, size, imageRef.current)
 
   const selectProduct = (id) => {
     const next = products.findIndex((item) => item.id === id)
@@ -101,9 +102,6 @@ export default function ShopPage() {
         <Plant className="bottom-0 -left-[30%] z-[7] w-[36%] max-w-none md:-left-[2%] md:w-[17%]" />
 
         {/* floor shadow so the buy block reads over the wall and the plant */}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[15] h-[34svh] bg-[linear-gradient(180deg,transparent_0%,rgba(6,16,11,0.55)_46%,rgba(6,16,11,0.92)_100%)] md:h-[30vh]" />
-
-        {/* soft floor shadow so the buy block always reads over the wall and the plant */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[15] h-[34svh] bg-[linear-gradient(180deg,transparent_0%,rgba(6,16,11,0.55)_46%,rgba(6,16,11,0.92)_100%)] md:h-[30vh]" />
 
         <Header />
@@ -163,6 +161,7 @@ export default function ShopPage() {
         </div>
       </section>
 
+      <TryOn onAdd={flyToBag} />
       <Collection onSelect={selectProduct} />
       <DemoFooter />
 

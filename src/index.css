@@ -77,3 +77,32 @@
 @media (prefers-reduced-motion: reduce) {
   .marquee { animation: none; }
 }
+
+/* the garment flying off the hanger and into the bag */
+@keyframes bag-fly {
+  0% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  18% {
+    transform: translate(calc(var(--dx) * 0.08), -26px) scale(1.04) rotate(-5deg);
+    opacity: 1;
+  }
+  64% {
+    transform: translate(calc(var(--dx) * 0.84), calc(var(--dy) - 10px)) scale(calc(var(--s) * 1.1)) rotate(6deg);
+    opacity: 1;
+  }
+  95% {
+    transform: translate(var(--dx), calc(var(--dy) + var(--sink) * 0.68)) scale(var(--s)) rotate(1deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), calc(var(--dy) + var(--sink))) scale(calc(var(--s) * 0.94)) rotate(0deg);
+    opacity: 0;
+  }
+}
+
+.bag-fly {
+  animation: bag-fly 1150ms cubic-bezier(0.45, 0.02, 0.5, 1) forwards;
+  will-change: transform, opacity;
+}
