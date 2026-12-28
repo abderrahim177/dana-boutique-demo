@@ -98,7 +98,13 @@ export default function ShopPage() {
       <section className="relative min-h-[100svh] overflow-hidden">
         <Wall />
         <Rail className="top-[15%] md:top-[17%]" />
-        <Plant className="bottom-0 -left-[24%] z-[7] w-[43%] max-w-none md:-left-[2%] md:w-[17%]" />
+        <Plant className="bottom-0 -left-[30%] z-[7] w-[36%] max-w-none md:-left-[2%] md:w-[17%]" />
+
+        {/* floor shadow so the buy block reads over the wall and the plant */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[15] h-[34svh] bg-[linear-gradient(180deg,transparent_0%,rgba(6,16,11,0.55)_46%,rgba(6,16,11,0.92)_100%)] md:h-[30vh]" />
+
+        {/* soft floor shadow so the buy block always reads over the wall and the plant */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[15] h-[34svh] bg-[linear-gradient(180deg,transparent_0%,rgba(6,16,11,0.55)_46%,rgba(6,16,11,0.92)_100%)] md:h-[30vh]" />
 
         <Header />
         <GhostWord word={product.word} />
