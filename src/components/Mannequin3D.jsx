@@ -131,7 +131,15 @@ export default function Mannequin3D({ productId, colour, size, onRotateState }) 
         s.materials.forEach((m) => {
           m.opacity = eased
         })
-        if (t >= 1) s.anim = null
+        if (t >= 1) {
+          s.anim = null
+          s.materials.forEach((m) => {
+            m.opacity = 1
+            m.transparent = false
+            m.depthWrite = true
+            m.needsUpdate = true
+          })
+        }
       }
       controls.update()
       renderer.render(scene, camera)
@@ -202,6 +210,8 @@ export default function Mannequin3D({ productId, colour, size, onRotateState }) 
     materials.forEach((m) => {
       m.opacity = 0
       m.transparent = true
+      m.depthWrite = true
+      m.needsUpdate = true
     })
 
     if (state.group) {
