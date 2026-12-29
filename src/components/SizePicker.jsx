@@ -15,11 +15,11 @@ export default function SizePicker({ value, onChange }) {
             className={cn(
               'grid place-items-center rounded-full border text-[11px] transition-all duration-200 md:text-[13px]',
               isActive
-                ? 'h-[40px] w-[40px] border-cream-50 bg-cream-50 font-medium text-forest-900 md:h-[48px] md:w-[48px]'
+                ? 'flat-surface h-[40px] w-[40px] border-cream-50 bg-cream-50 font-medium text-forest-900 md:h-[48px] md:w-[48px]'
                 : 'h-[36px] w-[36px] border-cream-50/40 text-cream-50/85 hover:border-cream-50/80 md:h-[44px] md:w-[44px]',
             )}
           >
-            {size}
+            <span className={isActive ? 'ink-on-flat' : undefined}>{size}</span>
           </button>
         )
       })}

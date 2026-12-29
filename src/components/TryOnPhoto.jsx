@@ -134,11 +134,11 @@ export default function TryOnPhoto({
                       className={cn(
                         'ml-auto shrink-0 rounded-full border px-2.5 py-1 text-[9px] uppercase tracking-[0.16em] transition-colors md:text-[10px]',
                         isActive
-                          ? 'border-cream-50 bg-cream-50 text-forest-900'
+                          ? 'flat-surface border-cream-50 bg-cream-50 text-forest-900'
                           : 'border-cream-50/35 text-cream-50/80 group-hover:border-cream-50/70',
                       )}
                     >
-                      {isActive ? 'On' : 'Shop'}
+                      <span className={isActive ? 'ink-on-flat' : undefined}>{isActive ? 'On' : 'Shop'}</span>
                     </span>
                   </button>
                 )

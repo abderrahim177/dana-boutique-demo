@@ -19,13 +19,13 @@ export default function ColourSwatches({ colours, activeId, onChange, className 
           >
             <span
               className={cn(
-                'block rounded-full ring-1 ring-cream-50/60 transition-all duration-300 ease-out',
+                'flat-surface block rounded-full ring-1 ring-cream-50/60 transition-all duration-300 ease-out',
                 isActive
                   ? 'h-[46px] w-[46px] ring-2 md:h-[56px] md:w-[56px]'
                   : 'h-[34px] w-[34px] group-hover:scale-110 md:h-[40px] md:w-[40px]',
               )}
               data-dot={colour.id}
-              style={{ backgroundColor: colour.swatch }}
+              style={{ backgroundColor: colour.swatch, '--flat': colour.swatch }}
             />
             <span
               className={cn(
