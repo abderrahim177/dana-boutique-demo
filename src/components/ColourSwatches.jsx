@@ -1,4 +1,5 @@
 import { cn } from '../lib/cn.js'
+import { flatImage } from '../lib/flat.js'
 
 export default function ColourSwatches({ colours, activeId, onChange, className }) {
   return (
@@ -25,7 +26,11 @@ export default function ColourSwatches({ colours, activeId, onChange, className 
                   : 'h-[34px] w-[34px] group-hover:scale-110 md:h-[40px] md:w-[40px]',
               )}
               data-dot={colour.id}
-              style={{ backgroundColor: colour.swatch, '--flat': colour.swatch }}
+              style={{
+                backgroundColor: colour.swatch,
+                '--flat': colour.swatch,
+                '--flat-image': `url("${flatImage(colour.swatch)}")`,
+              }}
             />
             <span
               className={cn(

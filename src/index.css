@@ -64,19 +64,23 @@
 
 
 /* Some phone browsers force-dark a page and ignore the light-only opt-out: they
-   rewrite background-color and text colour but leave background images alone.
-   Any surface that must stay the colour it was designed gets painted as a flat
-   one-stop gradient, and any ink that sits on such a surface is painted as a
-   gradient clipped to the glyphs, so neither can be rewritten underneath it. */
+   rewrite background-color and CSS gradients, but they skip raster images. Any
+   surface that must keep its exact colour is therefore painted with a 1x1 PNG
+   data URI of that colour (see src/lib/flat.js), and any ink that sits on such a
+   surface is painted as a gradient clipped to the glyphs so the label cannot be
+   forced to a colour that disappears against it. */
 .flat-surface {
-  background-image: linear-gradient(var(--flat, #f7f5e8), var(--flat, #f7f5e8)) !important;
+  background-image: var(--flat-image) !important;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
 }
 .ink-on-flat {
   color: transparent !important;
   -webkit-text-fill-color: transparent;
-  background-image: linear-gradient(var(--ink, #0d2015), var(--ink, #0d2015));
-  -webkit-background-clip: text;
-  background-clip: text;
+  background-image: var(--ink-image) !important;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
 }
 
 .bag-button {

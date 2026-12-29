@@ -8,6 +8,7 @@ import Wall from './Wall.jsx'
 import ColourSwatches from './ColourSwatches.jsx'
 import SizePicker from './SizePicker.jsx'
 import FabricZoom from './FabricZoom.jsx'
+import { flatImage, inkImage } from '../lib/flat.js'
 
 // The fitting room: the piece on a headless full-body boutique mannequin, one
 // image per colourway, each generated from that colourway's own product
@@ -131,6 +132,7 @@ export default function TryOnPhoto({
                       </span>
                     </span>
                     <span
+                      style={isActive ? { '--flat-image': `url("${flatImage('#f7f5e8')}")` } : undefined}
                       className={cn(
                         'ml-auto shrink-0 rounded-full border px-2.5 py-1 text-[9px] uppercase tracking-[0.16em] transition-colors md:text-[10px]',
                         isActive
@@ -138,7 +140,12 @@ export default function TryOnPhoto({
                           : 'border-cream-50/35 text-cream-50/80 group-hover:border-cream-50/70',
                       )}
                     >
-                      <span className={isActive ? 'ink-on-flat' : undefined}>{isActive ? 'On' : 'Shop'}</span>
+                      <span
+                        className={isActive ? 'ink-on-flat' : undefined}
+                        style={isActive ? { '--ink-image': `url("${inkImage('On')}")` } : undefined}
+                      >
+                        {isActive ? 'On' : 'Shop'}
+                      </span>
                     </span>
                   </button>
                 )

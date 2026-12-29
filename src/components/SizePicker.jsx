@@ -1,5 +1,6 @@
 import { SIZES } from '../data/products.js'
 import { cn } from '../lib/cn.js'
+import { flatImage, inkImage } from '../lib/flat.js'
 
 export default function SizePicker({ value, onChange }) {
   return (
@@ -12,6 +13,7 @@ export default function SizePicker({ value, onChange }) {
             type="button"
             onClick={() => onChange(size)}
             aria-pressed={isActive}
+            style={isActive ? { '--flat-image': `url("${flatImage('#f7f5e8')}")` } : undefined}
             className={cn(
               'grid place-items-center rounded-full border text-[11px] transition-all duration-200 md:text-[13px]',
               isActive
@@ -19,7 +21,12 @@ export default function SizePicker({ value, onChange }) {
                 : 'h-[36px] w-[36px] border-cream-50/40 text-cream-50/85 hover:border-cream-50/80 md:h-[44px] md:w-[44px]',
             )}
           >
-            <span className={isActive ? 'ink-on-flat' : undefined}>{size}</span>
+            <span
+              className={isActive ? 'ink-on-flat' : undefined}
+              style={isActive ? { '--ink-image': `url("${inkImage(size)}")` } : undefined}
+            >
+              {size}
+            </span>
           </button>
         )
       })}
