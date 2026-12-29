@@ -3,10 +3,10 @@
 @import "./assets/fonts/fonts.css";
 
 /* This shop is a light-on-dark design of its own; a phone in dark mode must not
-   re-colour it. Declaring light-only stops Chrome Auto Dark and its clones. */
-:root {
-  color-scheme: only light;
-}
+   re-colour it. The light-only opt-out lives in index.html - as the style
+   attribute on <html>, as the color-scheme meta tag, and in an inline style
+   block - because the CSS minifier reorders the keywords to "light only",
+   which the browser drops. */
 
 @theme {
   --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;

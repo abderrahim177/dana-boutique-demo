@@ -28,7 +28,7 @@ export default function ProductStage({
             dragConstraints={{ left: 0, right: 0 }}
             dragElastic={0.12}
             onDragEnd={onDragEnd}
-            className="relative cursor-grab touch-pan-y active:cursor-grabbing"
+            className="relative flex cursor-grab touch-pan-y items-center gap-3 active:cursor-grabbing md:gap-0"
           >
             <div
               className="relative grid place-items-center"
@@ -53,7 +53,7 @@ export default function ProductStage({
               colours={product.colours}
               activeId={product.colours[colourIndex].id}
               onChange={onColourChange}
-              className="absolute right-1 top-1/2 -translate-y-1/2 md:left-full md:right-auto md:ml-7"
+              className="shrink-0 md:absolute md:left-full md:top-1/2 md:ml-7 md:-translate-y-1/2"
             />
           </motion.div>
         </AnimatePresence>
