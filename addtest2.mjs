@@ -1,0 +1,32 @@
+import puppeteer from 'puppeteer-core'
+const [url, prefix] = process.argv.slice(2)
+const b = await puppeteer.launch({ executablePath:'/usr/bin/google-chrome', headless:'new', args:['--no-sandbox','--disable-dev-shm-usage','--hide-scrollbars','--use-gl=swiftshader'] })
+const p = await b.newPage()
+await p.setViewport({ width:390, height:844, deviceScaleFactor:2, isMobile:true, hasTouch:true })
+await p.goto(url, { waitUntil:'networkidle2', timeout:60000 })
+const wait=(ms)=>new Promise(r=>setTimeout(r,ms))
+await p.evaluate(async () => { const h=document.body.scrollHeight; for(let y=0;y<h;y+=400){window.scrollTo(0,y); await new Promise(r=>setTimeout(r,50))} })
+await wait(500)
+// scroll so the mannequin panel is on screen together with the Add button if possible
+await p.evaluate(() => {
+  const img=[...document.querySelectorAll('img')].find(i=>i.alt&&i.alt.includes('shown on the mannequin'))
+  img.scrollIntoView({block:'center'})
+})
+await wait(700)
+const before = await p.evaluate(() => {
+  const img=[...document.querySelectorAll('img')].find(i=>i.alt&&i.alt.includes('shown on the mannequin')&&parseFloat(getComputedStyle(i).opacity)>0.9)
+  const r=img.getBoundingClientRect()
+  const btn=[...document.querySelectorAll('button')].filter(x=>x.textContent.trim().startsWith('Add to bag')).pop()
+  const br=btn.getBoundingClientRect()
+  return {img:{x:Math.round(r.x),y:Math.round(r.y),w:Math.round(r.width),h:Math.round(r.height),src:img.currentSrc.split('/').pop()}, btn:{x:Math.round(br.x),y:Math.round(br.y),w:Math.round(br.width),h:Math.round(br.height)}}
+})
+await p.evaluate(() => { [...document.querySelectorAll('button')].filter(x=>x.textContent.trim().startsWith('Add to bag')).pop().click() })
+await wait(220)
+const mid = await p.evaluate(() => { const f=document.querySelector('.bag-fly'); return f?{src:f.src.split('/').pop(), left:f.style.left, top:f.style.top, w:f.style.width, h:f.style.height}:null })
+await p.screenshot({ path: `${prefix}-mid.png` })
+await wait(300); await p.screenshot({ path: `${prefix}-mid2.png` })
+await wait(1200)
+const after = await p.evaluate(() => ({ bag: document.body.innerText.match(/Bag\s*(\d+)/)?.[1] || null, fly: document.querySelectorAll('.bag-fly').length }))
+await p.screenshot({ path: `${prefix}-after.png` })
+console.log(JSON.stringify({before, mid, after}))
+await b.close()

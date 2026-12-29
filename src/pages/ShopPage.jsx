@@ -62,15 +62,36 @@ export default function ShopPage() {
     else if (info.offset.x > 70) go(-1)
   }
 
+  // One add path for the whole page: the hero's Add to bag and the fitting
+  // room's both call this, so the flight, the timing and the landing cannot
+  // drift apart. The flight starts from the piece the customer is looking at;
+  // the rect is clipped to the viewport so a partly scrolled piece still flies
+  // from where it can be seen, and the button is the fallback when the piece is
+  // off screen entirely.
   const flyToBag = useCallback(
-    (item, itemColour, itemSize, element) => {
-      if (!element || busy) return
-      const rect = element.getBoundingClientRect()
+    (item, itemColour, itemSize, pieceElement, fallbackElement) => {
+      if (busy) return
+      const viewportRect = (element) => {
+        if (!element) return null
+        const r = element.getBoundingClientRect()
+        const vw = window.innerWidth
+        const vh = window.innerHeight
+        const left = Math.max(r.left, 0)
+        const top = Math.max(r.top, 0)
+        const right = Math.min(r.right, vw)
+        const bottom = Math.min(r.bottom, vh)
+        if (right - left < 4 || bottom - top < 4) return null
+        return { left, top, width: right - left, height: bottom - top }
+      }
+      const rect = viewportRect(pieceElement) || viewportRect(fallbackElement)
+      if (!rect) return
       setBusy(true)
       setBurst({
         id: Date.now(),
-        src: itemColour.image,
-        rect: { left: rect.left, top: rect.top, width: rect.width, height: rect.height },
+        // whatever the customer was looking at is what flies: the mannequin in
+        // the fitting room, the product photograph in the hero
+        src: (pieceElement && pieceElement.currentSrc) || itemColour.image,
+        rect,
         count: count + 1,
       })
 
@@ -81,7 +102,7 @@ export default function ShopPage() {
     [add, busy, count],
   )
 
-  const handleAdd = () => flyToBag(product, colour, size, imageRef.current)
+  const handleAdd = () => flyToBag(product, colour, size, imageRef.current, null)
 
   const selectProduct = (id, scroll = true) => {
     const next = products.findIndex((item) => item.id === id)

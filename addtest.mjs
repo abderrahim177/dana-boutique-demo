@@ -1,0 +1,27 @@
+import puppeteer from 'puppeteer-core'
+const [url, prefix] = process.argv.slice(2)
+const b = await puppeteer.launch({ executablePath:'/usr/bin/google-chrome', headless:'new', args:['--no-sandbox','--disable-dev-shm-usage','--hide-scrollbars','--use-gl=swiftshader'] })
+const p = await b.newPage()
+await p.setViewport({ width:390, height:844, deviceScaleFactor:2, isMobile:true, hasTouch:true })
+await p.goto(url, { waitUntil:'networkidle2', timeout:60000 })
+const wait=(ms)=>new Promise(r=>setTimeout(r,ms))
+await p.evaluate(async () => { const h=document.body.scrollHeight; for(let y=0;y<h;y+=400){window.scrollTo(0,y); await new Promise(r=>setTimeout(r,50))} })
+await wait(600)
+// find the fitting-room Add button (the second one on the page)
+const info = await p.evaluate(() => {
+  const btns=[...document.querySelectorAll('button')].filter(x=>x.textContent.trim().startsWith('Add to bag'))
+  const b=btns[btns.length-1]
+  b.scrollIntoView({block:'center'})
+  const r=b.getBoundingClientRect()
+  return {count:btns.length, rect:{x:Math.round(r.x),y:Math.round(r.y),w:Math.round(r.width),h:Math.round(r.height)}}
+})
+await wait(400)
+await p.evaluate(() => { const btns=[...document.querySelectorAll('button')].filter(x=>x.textContent.trim().startsWith('Add to bag')); btns[btns.length-1].click() })
+await wait(250)
+const mid = await p.evaluate(() => ({ fly: document.querySelectorAll('.bag-fly').length, imgs: [...document.querySelectorAll('img')].filter(i=>i.className.includes('bag-fly')).map(i=>({src:i.src.split('/').pop(), style:i.getAttribute('style')?.slice(0,120)})), burst: !!document.querySelector('.pointer-events-none.fixed.inset-0') }))
+await p.screenshot({ path: `${prefix}-mid.png` })
+await wait(1400)
+const after = await p.evaluate(() => ({ fly: document.querySelectorAll('.bag-fly').length, bag: (document.querySelector('header')||document.body).innerText.match(/Bag\s*\d+/)?.[0] || null }))
+await p.screenshot({ path: `${prefix}-after.png` })
+console.log(JSON.stringify({info, mid, after}))
+await b.close()

@@ -23,8 +23,13 @@ export default function TryOnPhoto({
   onSelectProduct,
   onColourChange,
   onSizeChange,
+  busy,
 }) {
   const addRef = useRef(null)
+  const pieceRef = useRef(null)
+  const setPieceNode = (node) => {
+    if (node) pieceRef.current = node
+  }
 
   const product = useMemo(
     () => products.find((item) => item.id === activeId) || products[0],
@@ -61,6 +66,7 @@ export default function TryOnPhoto({
               {product.colours.map((item, index) => (
                 <motion.img
                   key={item.id}
+                  ref={index === colourIndex ? setPieceNode : undefined}
                   src={item.mannequin || item.image}
                   alt={`${product.name} in ${item.name}, shown on the mannequin`}
                   draggable={false}
@@ -184,10 +190,11 @@ export default function TryOnPhoto({
               <button
                 ref={addRef}
                 type="button"
-                onClick={() => onAdd(product, colour, size, addRef.current)}
-                className="bag-button mt-4 h-[50px] w-full rounded-full text-[14px] font-medium text-cream-50 shadow-[0_20px_36px_-18px_rgba(0,0,0,0.95)] transition-transform duration-200 active:scale-[0.99]"
+                onClick={() => onAdd(product, colour, size, pieceRef.current, addRef.current)}
+                disabled={busy}
+                className="bag-button mt-4 h-[50px] w-full rounded-full text-[14px] font-medium text-cream-50 shadow-[0_20px_36px_-18px_rgba(0,0,0,0.95)] transition-transform duration-200 active:scale-[0.99] disabled:opacity-80"
               >
-                Add to bag
+                {busy ? 'Adding…' : 'Add to bag'}
               </button>
             </div>
           </div>
